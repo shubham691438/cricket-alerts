@@ -1,47 +1,82 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cricket change alerts: live demo</title>
-<meta name="description" content="See new batters and bowlers detected from a messy scoreboard feed, without duplicate alerts.">
+<meta name="description" content="Watch new batters and bowlers being detected from an unreliable score feed, without wrong or repeated alerts.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#17251d;font:16px/1.5 system-ui,sans-serif}
-main{max-width:920px;margin:auto;padding:40px 24px}h1{font-size:28px;line-height:1.2;margin:0}
-p{margin:8px 0 24px;color:#526158;max-width:65ch}a{color:#1c6042}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.board{background:#143d2b;color:#fff;border-radius:12px;padding:24px}
-.score{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
-dl{display:grid;grid-template-columns:80px 1fr;gap:8px;margin:16px 0}dt{color:#a9c8b7}dd{margin:0}
-#note{border-top:1px solid #3a6350;padding-top:16px;min-height:65px}
-h2{font-size:16px;margin:0 0 12px}ol{list-style:none;margin:0;padding:0}
-li{background:#fff;border:1px solid #dce3dc;border-radius:10px;padding:12px 16px;margin-bottom:8px}
-small{color:#526158;display:block}
-button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 18px;background:#b8431f;color:#fff;cursor:pointer}
+main{max-width:960px;margin:auto;padding:40px 24px}h1{font-size:30px;line-height:1.2;margin:0 0 12px}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0}p{margin:0 0 16px;max-width:68ch}a{color:#1c6042}
+.muted{color:#526158}section{margin-top:40px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0 24px}
+button{font:inherit;font-weight:600;border:1px solid #b8431f;border-radius:8px;padding:9px 18px;background:#b8431f;color:#fff;cursor:pointer}
+button.alt{background:transparent;color:#17251d;border-color:#8a988f}
 button:focus-visible,a:focus-visible{outline:3px solid #17251d;outline-offset:2px}
-.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px}#step{color:#526158}
-footer{margin-top:32px;color:#526158}
-@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:24px 16px}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.col>.muted{margin:0 0 12px;font-size:15px}
+.board{background:#143d2b;color:#fff;border-radius:12px;padding:24px}
+.score{font-size:44px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:80px 1fr;gap:8px;margin:16px 0}dt{color:#a9c8b7}dd{margin:0}
+.decision{border-top:1px solid #3a6350;padding-top:16px;min-height:114px}.decision span{color:#a9c8b7;display:block}
+ol,ul{list-style:none;margin:0;padding:0}
+#list{min-height:120px;max-height:420px;overflow:auto}
+#list li{background:#fff;border:1px solid #dce3dc;border-radius:10px;padding:10px 16px;margin-bottom:8px}
+#list small{color:#526158;display:block}
+#problems li{display:grid;grid-template-columns:1fr 1fr 92px;gap:16px;padding:14px 12px;border-top:1px solid #d3dbd3}
+#problems li.now{background:#fff3d6}#problems b{font-weight:600}
+.state{color:#526158;text-align:right}.done .state{color:#1c6042;font-weight:600}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid #d3dbd3}
+@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:24px 16px}
+#problems li{grid-template-columns:1fr;gap:4px}.state{text-align:left}}
 </style></head><body><main>
-<h1>Cricket change alerts</h1>
-<p>Alerts when a new batter comes in or a new bowler starts an over, even when the score feed is late, wrong or down.</p>
-<div class="bar"><button id="go">Replay match</button><span id="step">Loading</span></div>
-<div class="grid"><section class="board"><div class="score" id="score">–</div><div id="over">&nbsp;</div>
-<dl><dt>Batting</dt><dd id="bat">–</dd><dt>Bowling</dt><dd id="bowl">–</dd></dl><div id="note"></div></section>
-<section><h2>Alerts (<span id="n">0</span>)</h2><ol id="list"></ol></section></div>
-<footer>This page plays back the Python detector's recorded output for a fictional match. Phone delivery is simulated.
-<a href="https://github.com/shubham691438/cricket-alerts">View the code on GitHub</a></footer></main>
+<h1>Get a phone alert when a new batter or bowler comes in</h1>
+<p>This demo watches a cricket scoreboard and sends an alert when a <b>new batter</b> walks in or a <b>new bowler</b> starts an over.</p>
+<p>The hard part is that score feeds are unreliable. They run late, show mistakes and stop working. This replay includes those problems on purpose, so you can see that no wrong or repeated alert is sent.</p>
+
+<section><h2>Watch the replay</h2>
+<p class="muted">It takes about a minute. Each step is one check of the score feed.</p>
+<div class="bar"><button id="go">Start again</button><button id="pause" class="alt">Pause</button><span id="step" class="muted">Loading</span></div>
+<div class="grid"><div class="col"><h3>What the score feed says</h3><p class="muted">The data the system receives, even when it's wrong.</p>
+<div class="board"><div class="score" id="score">–</div><div id="over">&nbsp;</div>
+<dl><dt>Batting</dt><dd id="bat">–</dd><dt>Bowling</dt><dd id="bowl">–</dd></dl>
+<div class="decision"><span>What the system decides</span><div id="note" aria-live="polite"></div></div></div></div>
+<div class="col"><h3>Alerts sent to the phone (<span id="n">0</span>)</h3><p class="muted">Newest first. Each change appears only once.</p><ol id="list"></ol></div></div></section>
+
+<section><h2>Feed problems in this replay</h2><p class="muted">Each row lights up when the problem happens above.</p>
+<ul id="problems">
+<li data-p="lag"><b>A new over starts, but the feed still shows the old bowler</b><span>Waits for the new bowler's name instead of guessing.</span><span class="state">Coming up</span></li>
+<li data-p="undo"><b>A wicket appears, then is overturned</b><span>Checks twice before alerting, so no false alert goes out.</span><span class="state">Coming up</span></li>
+<li data-p="down"><b>The feed stops responding</b><span>Tries again and carries on from where it was.</span><span class="state">Coming up</span></li>
+<li data-p="stale"><b>Old data arrives late</b><span>Ignores it, so earlier players don't trigger new alerts.</span><span class="state">Coming up</span></li>
+</ul></section>
+
+<section><h2>What's real and what's simulated</h2>
+<p><b>Real:</b> the decisions and alerts come from the Python detection code, recorded and played back here. The project also has a FastAPI backend and automated tests, including restarts at every point in the match.</p>
+<p><b>Simulated:</b> the match and players are made up, and alerts appear on this page instead of a phone. A live project would connect your score provider and notification service.</p></section>
+<footer><a href="https://github.com/shubham691438/cricket-alerts">See the code on GitHub</a></footer></main>
 <script>
-const $=id=>document.getElementById(id);let steps=[],timer,at='';
-function show(i){
-  const s=steps[i],b=s.board;
+const $=id=>document.getElementById(id),rows=[...document.querySelectorAll('#problems li')];
+const KINDS=[['lag','New over, but'],['undo','The feed reversed'],['down','Feed timed out'],['stale','Old response']];
+const TEXT={lag:"A new over has started, but the feed still shows the previous bowler. Waiting for the new name.",
+  undo:"The feed took that wicket back. No alert sent.",down:"The feed didn't respond. Trying again.",
+  stale:"This response is older than the last one. Ignored."};
+let steps=[],timer,i=0,paused=false,at='';
+const kind=s=>(KINDS.find(k=>s.note.startsWith(k[1]))||[])[0];
+function reset(){clearTimeout(timer);i=0;paused=false;$('pause').textContent='Pause';$('pause').disabled=false;$('list').replaceChildren();
+  rows.forEach(r=>{r.className='';r.querySelector('.state').textContent='Coming up'})}
+function show(){
+  const s=steps[i],b=s.board,k=kind(s);
   if(b){at=`${b.over}.${b.ball}`;$('score').textContent=b.score;$('over').textContent=`Innings ${b.innings}, over ${at}`;
-    $('bat').textContent=b.batters.join(', ');$('bowl').textContent=b.bowler||'–'}
-  $('note').textContent=s.note;
+    $('bat').textContent=b.batters.join(' and ');$('bowl').textContent=b.bowler||'–'}
+  $('note').textContent=k?TEXT[k]:s.note==='No change.'?'No new batter or bowler. Nothing to send.':
+    s.note.startsWith('Change spotted')?'Possible change. Checking once more to be sure.':'Confirmed. Alert sent.';
+  rows.forEach(r=>{r.classList.toggle('now',r.dataset.p===k);if(r.dataset.p===k){r.classList.add('done');r.querySelector('.state').textContent='Handled'}});
   for(const text of s.events||[]){const li=document.createElement('li'),t=document.createElement('small');
-    li.textContent=text;t.textContent=`Innings ${b.innings}, detected at ${at}`;li.append(t);$('list').prepend(li)}
-  $('n').textContent=$('list').children.length;
-  const last=i===steps.length-1;
-  $('step').textContent=last?`Finished after ${steps.length} polls`:`Poll ${i+1} of ${steps.length}`;
-  if(!last)timer=setTimeout(()=>show(i+1),s.note==='No change.'?450:1300)}
-function play(){clearTimeout(timer);$('list').replaceChildren();show(0)}
-$('go').onclick=()=>steps.length&&play();
-fetch('replay.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{steps=d;play()})
+    li.textContent=text;t.textContent=`Innings ${b.innings}, at ${at} overs`;li.append(t);$('list').prepend(li)}
+  $('n').textContent=$('list').children.length;i++;
+  if(i===steps.length){$('step').textContent=`Finished: ${$('list').children.length} changes, ${$('list').children.length} alerts, no repeats`;$('pause').disabled=true;return}
+  $('step').textContent=`Check ${i} of ${steps.length}`;
+  timer=setTimeout(show,k?(k==='lag'?1700:3500):s.events&&s.events.length?1800:s.note==='No change.'?800:1300)}
+$('go').onclick=()=>{if(steps.length){reset();show()}};
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Continue':'Pause';clearTimeout(timer);if(!paused)show()};
+fetch('replay.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{steps=d;reset();show()})
   .catch(()=>$('step').textContent='The demo could not load. Please refresh the page.');
 </script></body></html>
