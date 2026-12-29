@@ -1,5 +1,7 @@
 # Cricket change alerts
 
+**[Try the live demo](https://shubham691438.github.io/cricket-alerts/)**
+
 A FastAPI prototype that watches a cricket scoreboard and sends an alert when a new batter
 comes in or a new bowler starts an over. It replays a fictional match, so no API key is needed.
 
@@ -14,6 +16,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 Open http://127.0.0.1:8000 and click **Replay match**. API docs are at `/docs`.
 Run the tests with `.venv/bin/pytest`.
+
+The live demo plays back recorded detector output. Run `.venv/bin/python build_demo.py` to refresh it.
 
 ## Feed problems it handles
 

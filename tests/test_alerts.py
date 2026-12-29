@@ -136,3 +136,11 @@ def test_jobs_are_independent(tmp_path):
     asyncio.run(both())
     assert phone.sent == EXPECTED
     assert "down" in store.job(bad)["error"]
+
+
+def test_published_demo_matches_the_detector():
+    from build_demo import ROOT, record
+
+    steps = json.loads((ROOT / "docs/replay.json").read_text())
+    assert steps == record()
+    assert [e for s in steps for e in s.get("events", [])] == EXPECTED

@@ -1,0 +1,520 @@
+[
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 0,
+   "ball": 1,
+   "batters": [
+    "R. Vale",
+    "T. Moss"
+   ],
+   "bowler": "A. Flint",
+   "score": "1/0"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 0,
+   "ball": 1,
+   "batters": [
+    "R. Vale",
+    "T. Moss"
+   ],
+   "bowler": "A. Flint",
+   "score": "1/0"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 0,
+   "ball": 4,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "A. Flint",
+   "score": "6/0"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 0,
+   "ball": 4,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "A. Flint",
+   "score": "6/0"
+  }
+ },
+ {
+  "note": "New over, but the feed still shows the previous bowler. Waiting.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 0,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "A. Flint",
+   "score": "8/0"
+  }
+ },
+ {
+  "note": "New over, but the feed still shows the previous bowler. Waiting.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 0,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "A. Flint",
+   "score": "8/0"
+  }
+ },
+ {
+  "note": "New over, but the feed still shows the previous bowler. Waiting.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 0,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "A. Flint",
+   "score": "8/0"
+  }
+ },
+ {
+  "note": "Change spotted. Waiting for a second poll to confirm it.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 1,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "D. Marsh",
+   "score": "8/0"
+  }
+ },
+ {
+  "note": "Change confirmed. Alert sent.",
+  "events": [
+   "New bowler: D. Marsh starts over 2"
+  ],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 1,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "D. Marsh",
+   "score": "8/0"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 3,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "D. Marsh",
+   "score": "12/0"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 3,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "D. Marsh",
+   "score": "12/0"
+  }
+ },
+ {
+  "note": "Change spotted. Waiting for a second poll to confirm it.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 4,
+   "batters": [
+    "T. Moss",
+    "K. Stone"
+   ],
+   "bowler": "D. Marsh",
+   "score": "12/1"
+  }
+ },
+ {
+  "note": "The feed reversed that change. No alert sent.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 4,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "D. Marsh",
+   "score": "12/0"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 1,
+   "ball": 4,
+   "batters": [
+    "T. Moss",
+    "R. Vale"
+   ],
+   "bowler": "D. Marsh",
+   "score": "12/0"
+  }
+ },
+ {
+  "note": "Feed timed out. Retrying."
+ },
+ {
+  "note": "Change spotted. Waiting for a second poll to confirm it.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 2,
+   "ball": 1,
+   "batters": [
+    "R. Vale",
+    "T. Moss"
+   ],
+   "bowler": "A. Flint",
+   "score": "15/0"
+  }
+ },
+ {
+  "note": "Change confirmed. Alert sent.",
+  "events": [
+   "New bowler: A. Flint starts over 3"
+  ],
+  "board": {
+   "innings": 1,
+   "over": 2,
+   "ball": 1,
+   "batters": [
+    "R. Vale",
+    "T. Moss"
+   ],
+   "bowler": "A. Flint",
+   "score": "15/0"
+  }
+ },
+ {
+  "note": "Old response arrived late. Ignored.",
+  "events": []
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 2,
+   "ball": 3,
+   "batters": [
+    "R. Vale",
+    "T. Moss"
+   ],
+   "bowler": "A. Flint",
+   "score": "19/0"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 2,
+   "ball": 3,
+   "batters": [
+    "R. Vale",
+    "T. Moss"
+   ],
+   "bowler": "A. Flint",
+   "score": "19/0"
+  }
+ },
+ {
+  "note": "Change spotted. Waiting for a second poll to confirm it.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 2,
+   "ball": 4,
+   "batters": [
+    "K. Stone",
+    "T. Moss"
+   ],
+   "bowler": "A. Flint",
+   "score": "19/1"
+  }
+ },
+ {
+  "note": "Change confirmed. Alert sent.",
+  "events": [
+   "New batter: K. Stone"
+  ],
+  "board": {
+   "innings": 1,
+   "over": 2,
+   "ball": 4,
+   "batters": [
+    "K. Stone",
+    "T. Moss"
+   ],
+   "bowler": "A. Flint",
+   "score": "19/1"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 2,
+   "ball": 4,
+   "batters": [
+    "K. Stone",
+    "T. Moss"
+   ],
+   "bowler": "A. Flint",
+   "score": "19/1"
+  }
+ },
+ {
+  "note": "Change spotted. Waiting for a second poll to confirm it.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 3,
+   "ball": 1,
+   "batters": [
+    "K. Stone",
+    "T. Moss"
+   ],
+   "bowler": "S. Croft",
+   "score": "24/1"
+  }
+ },
+ {
+  "note": "Change confirmed. Alert sent.",
+  "events": [
+   "New bowler: S. Croft starts over 4"
+  ],
+  "board": {
+   "innings": 1,
+   "over": 3,
+   "ball": 1,
+   "batters": [
+    "K. Stone",
+    "T. Moss"
+   ],
+   "bowler": "S. Croft",
+   "score": "24/1"
+  }
+ },
+ {
+  "note": "Change spotted. Waiting for a second poll to confirm it.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 3,
+   "ball": 5,
+   "batters": [
+    "K. Stone",
+    "J. Reed"
+   ],
+   "bowler": "S. Croft",
+   "score": "27/2"
+  }
+ },
+ {
+  "note": "Change confirmed. Alert sent.",
+  "events": [
+   "New batter: J. Reed"
+  ],
+  "board": {
+   "innings": 1,
+   "over": 3,
+   "ball": 5,
+   "batters": [
+    "K. Stone",
+    "J. Reed"
+   ],
+   "bowler": "S. Croft",
+   "score": "27/2"
+  }
+ },
+ {
+  "note": "Change spotted. Waiting for a second poll to confirm it.",
+  "events": [],
+  "board": {
+   "innings": 1,
+   "over": 4,
+   "ball": 1,
+   "batters": [
+    "K. Stone",
+    "J. Reed"
+   ],
+   "bowler": "D. Marsh",
+   "score": "30/2"
+  }
+ },
+ {
+  "note": "Change confirmed. Alert sent.",
+  "events": [
+   "New bowler: D. Marsh starts over 5"
+  ],
+  "board": {
+   "innings": 1,
+   "over": 4,
+   "ball": 1,
+   "batters": [
+    "K. Stone",
+    "J. Reed"
+   ],
+   "bowler": "D. Marsh",
+   "score": "30/2"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 2,
+   "over": 0,
+   "ball": 1,
+   "batters": [
+    "M. Hale",
+    "L. Frost"
+   ],
+   "bowler": "K. Stone",
+   "score": "0/0"
+  }
+ },
+ {
+  "note": "No change.",
+  "events": [],
+  "board": {
+   "innings": 2,
+   "over": 0,
+   "ball": 1,
+   "batters": [
+    "M. Hale",
+    "L. Frost"
+   ],
+   "bowler": "K. Stone",
+   "score": "0/0"
+  }
+ },
+ {
+  "note": "Change spotted. Waiting for a second poll to confirm it.",
+  "events": [],
+  "board": {
+   "innings": 2,
+   "over": 0,
+   "ball": 5,
+   "batters": [
+    "M. Hale",
+    "N. Birch"
+   ],
+   "bowler": "K. Stone",
+   "score": "4/1"
+  }
+ },
+ {
+  "note": "Change confirmed. Alert sent.",
+  "events": [
+   "New batter: N. Birch"
+  ],
+  "board": {
+   "innings": 2,
+   "over": 0,
+   "ball": 5,
+   "batters": [
+    "M. Hale",
+    "N. Birch"
+   ],
+   "bowler": "K. Stone",
+   "score": "4/1"
+  }
+ },
+ {
+  "note": "Change spotted. Waiting for a second poll to confirm it.",
+  "events": [],
+  "board": {
+   "innings": 2,
+   "over": 1,
+   "ball": 1,
+   "batters": [
+    "M. Hale",
+    "N. Birch"
+   ],
+   "bowler": "J. Reed",
+   "score": "5/1"
+  }
+ },
+ {
+  "note": "Change confirmed. Alert sent.",
+  "events": [
+   "New bowler: J. Reed starts over 2"
+  ],
+  "board": {
+   "innings": 2,
+   "over": 1,
+   "ball": 1,
+   "batters": [
+    "M. Hale",
+    "N. Birch"
+   ],
+   "bowler": "J. Reed",
+   "score": "5/1"
+  }
+ }
+]
