@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Cricket change alerts</title>
+<style>
+body{margin:0;background:#f3f5f1;color:#17251d;font:16px/1.5 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:40px 24px}
+h1{font-size:28px;margin:0}p{margin:4px 0 24px;color:#526158}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.board{background:#143d2b;color:#fff;border-radius:12px;padding:24px}
+.score{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:80px 1fr;gap:8px;margin:16px 0 0}dt{color:#a9c8b7}dd{margin:0}
+h2{font-size:16px;margin:0 0 12px}ol{list-style:none;margin:0;padding:0}
+li{background:#fff;border:1px solid #dce3dc;border-radius:10px;padding:12px 16px;margin-bottom:8px}
+small{color:#526158;display:block}button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 18px;background:#b8431f;color:#fff;cursor:pointer;margin-bottom:24px}
+#status{margin-left:12px;color:#526158}
+</style>
+<main><h1>Cricket change alerts</h1><p>Replaying a fictional match with delayed, repeated and corrected feed data.</p>
+<button id="go">Replay match</button><span id="status"></span>
+<div class="grid"><section class="board"><div class="score" id="score">–</div><div id="over"></div>
+<dl><dt>Batting</dt><dd id="bat">–</dd><dt>Bowling</dt><dd id="bowl">–</dd></dl></section>
+<section><h2>Phone alerts (<span id="n">0</span>)</h2><ol id="list"></ol></section></div></main>
+<script>
+const $=id=>document.getElementById(id);let timer;
+async function show(id){
+  const j=await(await fetch('/jobs/'+id)).json(),s=j.snapshot;
+  $('status').textContent=`Job ${id}: ${j.status}, ${j.polls} polls`+(j.error?` (retrying: ${j.error})`:'');
+  if(s){$('score').textContent=s.score;$('over').textContent=`Innings ${s.innings}, over ${s.over}.${s.ball}`;
+    $('bat').textContent=s.batters.join(', ');$('bowl').textContent=s.bowler||'–'}
+  $('n').textContent=j.events.length;
+  $('list').replaceChildren(...j.events.reverse().map(e=>{const li=document.createElement('li'),t=document.createElement('small');
+    li.textContent=e.text;t.textContent=`Detected at ${e.position} · ${e.sent?'sent':'waiting to send'}`;li.append(t);return li}));
+  if(j.status!=='running')clearInterval(timer)}
+$('go').onclick=async()=>{clearInterval(timer);
+  const {id}=await(await fetch('/jobs',{method:'POST',headers:{'content-type':'application/json'},body:'{"interval":0.4}'})).json();
+  timer=setInterval(()=>show(id),300)};
+</script></html>
